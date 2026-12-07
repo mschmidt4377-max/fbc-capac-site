@@ -7,7 +7,8 @@
     "lint:css": "stylelint \"site/assets/css/**/*.css\"",
     "lint:js": "eslint site/assets/js tools/*.mjs",
     "lint:links": "node tools/check-links.mjs",
-    "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run lint:links"
+    "lint": "npm run lint:conflicts && npm run lint:html && npm run lint:css && npm run lint:js && npm run lint:links",
+    "lint:conflicts": "node tools/check-conflict-markers.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
