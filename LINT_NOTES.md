@@ -1,6 +1,6 @@
 # Lint notes
 
-Run everything with `npm ci && npm run lint` (CI does this on pull requests). Individual tools: `npm run lint:conflicts`, `lint:html`, `lint:css`, `lint:js`, `lint:links`. Errors fail the run; warnings do not.
+Run everything with `npm ci && npm run lint` (CI does this on pull requests). Individual tools: `npm run lint:conflicts`, `lint:workflows`, `lint:html`, `lint:css`, `lint:js`, `lint:links`. Errors fail the run; warnings do not.
 
 The pages are a one-for-one copy of a live Squarespace site, so rules were relaxed where they flag the copied style rather than real bugs. No file under `site/` was changed to satisfy a linter.
 
@@ -80,6 +80,10 @@ Current result: 28 pages, 761 local refs, 0 problems.
 ## Conflict markers (`tools/check-conflict-markers.mjs`, `npm run lint:conflicts`)
 
 Plain Node. Fails on any line that is exactly `<<<<<<<`, `=======` or `>>>>>>>` (with an optional label after the first and last) in a git-tracked text file. `reference/`, lockfiles and binaries are skipped. Lint also runs on pushes to `main`, since the sermon bot and owner commit there without a PR (bce2828 landed that way with conflict marks in `sermon-archive.yml`).
+
+## Workflows (`tools/check-workflows.mjs`, `npm run lint:workflows`)
+
+Parses every `.github/workflows/*.yml` with `js-yaml` (declared in `devDependencies`; no network, no binary). Fails on invalid YAML or duplicate keys, a missing `on` or `jobs`, a job without `runs-on` and `steps`, a step without `run` or `uses`, and a `schedule` entry without a 5-field `cron`. It does not check expressions or action inputs; `actionlint` would, at the cost of a downloaded binary in CI.
 
 ## Not linted
 
