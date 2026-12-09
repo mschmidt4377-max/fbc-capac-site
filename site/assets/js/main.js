@@ -4,7 +4,17 @@
     b.addEventListener('click',function(){
       var open=document.body.classList.toggle('menu-open');
       b.setAttribute('aria-expanded',open);
+      b.setAttribute('aria-label',open?'Close Menu':'Open Menu');
       document.documentElement.style.overflow=open?'hidden':'';
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&document.body.classList.contains('menu-open')){
+        document.body.classList.remove('menu-open');
+        b.setAttribute('aria-expanded','false');
+        b.setAttribute('aria-label','Open Menu');
+        document.documentElement.style.overflow='';
+        b.focus();
+      }
     });
     document.querySelectorAll('.mobile-menu a').forEach(function(a){
       a.addEventListener('click',function(){document.body.classList.remove('menu-open');document.documentElement.style.overflow='';});

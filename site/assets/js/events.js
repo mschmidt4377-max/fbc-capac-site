@@ -61,7 +61,7 @@
 
   function load() {
     return fetch(BASE + 'assets/data/events.json', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('events.json ' + r.status); return r.json(); })
       .then(function (list) {
         return list.map(prep).filter(function (e) { return e._start; })
           .sort(function (a, b) { return a._start - b._start; });
@@ -252,7 +252,10 @@
       if (list) renderList(all, list);
       if (det) renderDetail(all, det);
       document.documentElement.classList.add('events-ready');
-    }).catch(function (err) { if (window.console) console.error('events.js', err); });
+    }).catch(function (err) {
+      if (window.console) console.error('events.js', err);
+      if (list) list.innerHTML = '<p class="ev-none">Sorry, we could not load the events. Please call 810-395-2195.</p>';
+    });
   }
   start();
 })();

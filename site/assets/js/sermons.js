@@ -16,6 +16,11 @@
   fetch((card || list).getAttribute('data-src'), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (all) {
+      var pastBox = document.getElementById('past-sermons');
+      if (all.length < 2 && pastBox) {
+        pastBox.hidden = true;
+        if (list) list.hidden = true;
+      }
       if (!all.length) return;
       var s = all[0];
       if (card) card.querySelector('.sl-body').innerHTML =
@@ -26,5 +31,11 @@
           '<span class="sr-meta">' + p.minutes + ' min</span>' + player(p) + '</li>';
       }).join('');
     })
-    .catch(function () {});
+    .catch(function () {
+      if (card) card.querySelector('.sl-body').innerHTML =
+        '<p class="sl-meta">Sorry, we could not load the sermons. Please try again later.</p>';
+    });
+  document.addEventListener('play', function (ev) {
+    document.querySelectorAll('audio').forEach(function (a) { if (a !== ev.target) a.pause(); });
+  }, true);
 })();

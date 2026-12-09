@@ -152,6 +152,17 @@
     "address": "106 West Church Street, Capac, MI, 48014, United States"
   },
   {
+    "slug": "live-nativity-scene",
+    "title": "Live Nativity Scene",
+    "start": "2026-12-05T13:00",
+    "end": "2026-12-05T15:00",
+    "image": "assets/img/nativityscene.webp",
+    "excerpt": "",
+    "location": "First Baptist Church of Capac",
+    "address": "106 West Church Street, Capac, MI, 48014, United States",
+    "body": "<p class=\"body-img\"><img src=\"assets/img/nativityscene.webp\" alt=\"\"></p>\n<p>🎄✨ Join Us for a Special Christmas Nativity Service with Live Animals! ✨🎄</p><p>We are gathering as a church family to pause, reflect, and celebrate the greatest gift ever given: Jesus Christ, born in a humble manger. There is no better way to prepare our hearts for Christmas than to come together and behold the wonder of that holy night. There will be live animals and hot chocalate.</p><p>Whether this season is filled with joy or you're walking through a quiet valley, come as you are. Let's marvel at God's faithfulness and the hope we have in the newborn King!</p><p>⏰ Time: 1:00 PM<br>📍 Where: 106 W Church St, Capac, MI 48014</p><p>\"For unto us a child is born, unto us a son is given... and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.\" - Isaiah 9:6</p><p>We can't wait to worship with you! Bring a friend!</p>"
+  },
+  {
     "slug": "grand-national-races",
     "page": true,
     "title": "Grand National Races",

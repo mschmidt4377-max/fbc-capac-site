@@ -1,5 +1,5 @@
-.contact{background:var(--blue);color:#fff;padding:48px 115px 105px}
-.contact-grid{display:grid;grid-template-columns:396px 650px;column-gap:164px;grid-template-areas:"title form" "info form" "map form";align-items:start;max-width:1210px;margin:0 auto}
+.contact{background:var(--blue);color:#fff;padding:48px clamp(24px,8vw,115px) 105px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,396px) minmax(0,650px);column-gap:clamp(40px,11.4vw,164px);grid-template-areas:"title form" "info form" "map form";align-items:start;max-width:1210px;margin:0 auto}
 .contact h2{grid-area:title;font-size:46px;line-height:52px;margin-bottom:32px}
 .contact-info{grid-area:info}
 .contact-info p{margin:0;line-height:24px}
