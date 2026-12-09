@@ -1,6 +1,6 @@
 .about-story{color:#fff;padding:36px 58px 75px}
-.about-grid{display:grid;grid-template-columns:712px 1fr;column-gap:67px;align-items:start}
-.about-pew{width:712px;height:620px;object-fit:cover}
+.about-grid{display:grid;grid-template-columns:minmax(0,712px) minmax(240px,1fr);column-gap:67px;align-items:start}
+.about-pew{width:100%;max-width:712px;height:620px;object-fit:cover}
 .about-text{grid-column:2;grid-row:1 / span 3}
 .about-text h3{font-size:36.2px;margin:-2px 0 38px;line-height:1.2}
 .about-text p{font-size:16px;line-height:1.5;margin:0 0 16px;font-weight:400}
