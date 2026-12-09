@@ -27,7 +27,7 @@ Goal: one-for-one copy of https://www.firstbaptistchurchofcapac.com (Squarespace
 3. Look at the side-by-side PNGs (Read tool) and fix differences.
 
 ## Sermons (video + audio archive)
-- `.github/workflows/deploy.yml` deploys `site/` to Pages on push, only when repo variable `DEPLOY_SITE` is `true` (off until launch).
+- `.github/workflows/deploy.yml` deploys `site/` to Pages on every push to `main`, only when repo variable `DEPLOY_SITE` is `true`. It is `true` now, so the site is live at https://mschmidt4377-max.github.io/fbc-capac-site/. The church domain (www.firstbaptistchurchofcapac.com) is still on Squarespace; do not move it until the owner asks.
 - `.github/workflows/sermon-archive.yml` runs on the cron lines in the workflow file (many tries Sunday afternoon and evening; do not copy times into docs): `tools/archive-sermons.mjs` uses Playwright (no login) to list videos on the public Facebook Videos tab, then yt-dlp + FFmpeg save each new video over 20 min as `<date>.mp3` to a GitHub Release `sermon-<date>`, list it in `site/assets/data/sermons.json`, and point `site/assets/data/sermon.json` at the newest one. No Facebook key needed.
 - `site/sermons/` lists `sermons.json` with audio players (newest in a card, the rest below). Home has an Audio Sermons row (`.row-audio`) with the same card; both use `assets/js/sermons.js`.
 - Home `#fb-feed` embeds the `sermon.json` video; if `videoUrl` is empty it shows the Facebook Page feed plugin instead.
