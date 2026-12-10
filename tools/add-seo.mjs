@@ -28,9 +28,9 @@ const eventText = slug => {
 
 const pages = fs.globSync('**/index.html', { cwd: SITE }).map(p => p.replaceAll('\\', '/')).sort();
 
-const attr = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+const attr = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;'); // nosemgrep: detect-replaceall-sanitization -- local build tool, output goes in a double-quoted attribute
 const meta = (html, key) => {
-  const m = html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`));
+  const m = html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`)); // nosemgrep: detect-non-literal-regexp -- key is a fixed name from this file
   return m ? m[1].replace(/\s+/g, ' ').trim() : '';
 };
 function unescape(s) { return s.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&'); }

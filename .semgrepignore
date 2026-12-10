@@ -1,0 +1,7 @@
+# Files Semgrep skips. Same idea as .gitignore.
+node_modules/
+tools/node_modules/
+reference/
+compare/
+verify-out/
+.100x/
