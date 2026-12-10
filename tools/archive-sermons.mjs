@@ -82,7 +82,7 @@ for (const s of sermons.filter((s) => !s.cleaned)) {
     save();
     console.log(`Cleaned ${name} (sermon starts at ${s.start}s).`);
   } catch (err) {
-    console.error(`Could not clean ${s.mp3}:`, err.message);
+    console.error('Could not clean %s:', s.mp3, err.message);
     failed = true;
   }
 }
@@ -124,7 +124,7 @@ for (const videoId of ids.filter((id) => !known.has(id))) {
     save();
     console.log(`Saved ${name}.mp3 (sermon starts at ${start}s).`);
   } catch (err) {
-    console.error(`Could not save ${url}:`, err.message);
+    console.error('Could not save %s:', url, err.message);
     failed = true;
   }
 }

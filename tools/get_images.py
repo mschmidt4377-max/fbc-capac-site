@@ -21,7 +21,7 @@ for u in sorted(urls):
     try:
         src = u + ('?format=2500w' if 'images.squarespace-cdn' in u and not u.endswith('.svg') else '')
         req = urllib.request.Request(src, headers={'User-Agent': 'Mozilla/5.0'})
-        open(dest, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
+        open(dest, 'wb').write(urllib.request.urlopen(req, timeout=60).read())  # nosemgrep: dynamic-urllib-use-detected -- one-time script, URLs come from the live church site
         m[u] = 'assets/img/' + name
     except Exception as e:
         print('FAIL', u, e)
