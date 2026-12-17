@@ -1,0 +1,47 @@
+# .github/dependabot.yml: Dependabot opens one PR a week per group below, into
+# main (this repo's base branch), so updates go through the same checks as other work.
+# Major versions come as their own PRs, because they can need code changes.
+# A version must be 7 days old before Dependabot offers it, so a bad or
+# hijacked release has time to be caught and pulled first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      site-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: "/tools"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      tools-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
