@@ -18,6 +18,9 @@ updates:
     groups:
       site-minor-and-patch:
         update-types: [minor, patch]
+      stylelint:
+        patterns: ["stylelint*"]
+        update-types: ["major", "minor", "patch"]
 
   - package-ecosystem: npm
     directory: "/tools"
