@@ -18,7 +18,7 @@ Goal: one-for-one copy of https://www.firstbaptistchurchofcapac.com (Squarespace
 ## Rules
 - Plain HTML/CSS/vanilla JS. No build step, no frameworks. All links relative so the site works under a GitHub Pages subpath.
 - Copy text exactly from `reference/html`, including the live site's typos (owner fixes those later).
-- Contact form posts to Formspree: `https://formspree.io/f/YOUR_FORM_ID` (owner fills in ID).
+- Contact form posts to Formspree: `https://formspree.io/f/mljnoowq` (ID is set).
 - Giving: link/button placeholder for Tithely (owner wires it up).
 
 ## Checking work

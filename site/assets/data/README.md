@@ -66,8 +66,8 @@ Put photo files in **`site/assets/img/`**, then refer to them as `assets/img/fil
 ## Sign-up (registration) form
 
 Events with `"registration": true` show a form. It sends the entries to Formspree
-(`https://formspree.io/f/YOUR_FORM_ID`). Replace `YOUR_FORM_ID` in `site/assets/js/events.js`
-with your Formspree form ID (search for `YOUR_FORM_ID`). The email subject will read
+(`https://formspree.io/f/mljnoowq`). To use a different form, change the ID in `site/assets/js/events.js`
+and `site/contact/index.html`. The email subject will read
 "Registration: <event title>".
 
 ## Checklist if an event does not appear
