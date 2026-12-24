@@ -75,6 +75,8 @@
   /* ---------- Home carousel ---------- */
   function renderHome(all, ul) {
     var up = upcoming(all).slice(0, 5);
+    var section = ul.closest('section');
+    if (section) section.hidden = !up.length;
     if (!up.length) return;
     ul.innerHTML = up.map(function (e) {
       var h = href(e), s = e._start;

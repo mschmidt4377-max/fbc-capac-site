@@ -5,6 +5,7 @@ All events live in one file: **`events.json`** (this folder). The Events page, t
 
 An event shows up under **Upcoming Events** until its *end* date/time has passed. After that it
 disappears from the Events list and the Home page, but its own page still works if someone has the link.
+When nothing is upcoming, the Home page hides its whole "Upcoming Events" section.
 
 ## The yearly routine: bring an old event back
 
