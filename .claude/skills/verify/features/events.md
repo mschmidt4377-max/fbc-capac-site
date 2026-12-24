@@ -36,7 +36,7 @@ Preconditions:
 ## Gotchas
 
 - Past events render nothing in the list or carousel; an empty list can be correct. Check `events.json` dates before calling it a bug.
-- The Home carousel has hard-coded cards in HTML that `events.js` replaces once the JSON loads; wait for `networkidle` before counting cards.
+- The Home "Upcoming Events" section starts `hidden`; `events.js` fills and shows it once the JSON loads, and leaves it hidden when nothing is upcoming. Wait for `networkidle` before counting cards.
 - `.prev/.next` use smooth scrolling. Poll for the change; do not sleep a fixed time.
 - Dismissing the banner writes to `localStorage`; use a fresh browser context per run so a dismissal does not hide it next time.
 - Most event folders under `site/events/` are legacy Squarespace slugs (`vbs-bdhcw`, `family-movie-night-jd65z`); the sweep covers them all, but `events/view/` has an empty `data-event` and depends on `?e=`.

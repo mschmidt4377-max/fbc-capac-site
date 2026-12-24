@@ -200,7 +200,8 @@
     </div>
   </section>
 
-  <section class="section section-blue home-row row-events">
+  <!-- Hidden until events.js finds an upcoming event -->
+  <section class="section section-blue home-row row-events" hidden>
     <div class="container">
       <hr class="rule">
       <h4 class="ev-h">Upcoming Events</h4>
@@ -210,33 +211,7 @@
           <button class="prev" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>
           <button class="next" aria-label="Next"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button>
         </div>
-        <ul class="event-list" id="home-events">
-          <li class="event-card">
-            <a class="event-thumb" href="events/annual-harvest-night-activities/"><img src="assets/img/8433d042-ff69-4f18-b480-dcfe5d464e44-1.jpg" alt="Annual Harvest Festival"><span class="event-date"><span class="m">Oct</span><span class="d">28</span></span></a>
-            <a class="event-title" href="events/annual-harvest-night-activities/">Annual Harvest Festival</a>
-            <time class="event-meta">October 28, 2026</time>
-          </li>
-          <li class="event-card">
-            <a class="event-thumb" href="events/thanksgiving-service/"><img src="assets/img/thanksgiving.webp" alt="Thanksgiving Service"><span class="event-date"><span class="m">Nov</span><span class="d">22</span></span></a>
-            <a class="event-title" href="events/thanksgiving-service/">Thanksgiving Service</a>
-            <time class="event-meta">November 22, 2026</time>
-          </li>
-          <li class="event-card">
-            <a class="event-thumb" href="events/christmas-caroling/"><img src="assets/img/f2026ed8-7e25-4aef-aba9-9b2ef07532a1-1.jpg" alt="Christmas Caroling"><span class="event-date"><span class="m">Dec</span><span class="d">9</span></span></a>
-            <a class="event-title" href="events/christmas-caroling/">Christmas Caroling</a>
-            <time class="event-meta">December 9, 2026</time>
-          </li>
-          <li class="event-card">
-            <a class="event-thumb" href="events/jxmpgs4t8hyctqbeski7esfk7qm6j2/"><img src="assets/img/00ff904c-a485-433b-b94d-0d5980509285-1.jpg" alt="Christmas Program"><span class="event-date"><span class="m">Dec</span><span class="d">13</span></span></a>
-            <a class="event-title" href="events/jxmpgs4t8hyctqbeski7esfk7qm6j2/">Christmas Program</a>
-            <time class="event-meta">December 13, 2026</time>
-          </li>
-          <li class="event-card">
-            <a class="event-thumb" href="events/christmaseve/"><img src="assets/img/christmas-eve-1.jpg" alt="Christmas Eve Service"><span class="event-date"><span class="m">Dec</span><span class="d">24</span></span></a>
-            <a class="event-title" href="events/christmaseve/">Christmas Eve Service</a>
-            <time class="event-meta">December 24, 2026</time>
-          </li>
-        </ul>
+        <ul class="event-list" id="home-events"></ul>
       </div>
     </div>
   </section>
