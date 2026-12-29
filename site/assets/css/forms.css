@@ -48,7 +48,13 @@
 .kids-form .btn-submit{color:#fff;border-color:#fff}
 .kids-form .btn-submit:disabled{opacity:.6;cursor:default}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kids-form .req{margin-left:0}
 @media (max-width:600px){
   .kids-form .kid{padding:16px 14px 6px}
-  .kids-form .field-row .req{display:block;margin-left:0}
+  .kids-form .field-row .req{display:block}
+  .kids-form .field-row input{padding:0 14px}
+  .kids-form .field-row select{padding:0 34px 0 14px;background-position:right 14px center}
+  .kids-form .row-age{grid-template-columns:2fr 3fr}
+  .kids-form .row-contact{grid-template-columns:1fr;gap:0}
+  .kids-form .row-contact .req{display:inline}
 }

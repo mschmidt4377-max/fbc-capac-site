@@ -202,7 +202,7 @@
       '<div class="field-row">' +
       fieldHTML({ id: id + 'fn', key: 'first_name', label: 'First Name', required: true, error: 'Enter the child’s first name.' }) +
       fieldHTML({ id: id + 'ln', key: 'last_name', label: 'Last Name', required: true, error: 'Enter the child’s last name.' }) +
-      '</div><div class="field-row">' +
+      '</div><div class="field-row row-age">' +
       fieldHTML({ id: id + 'age', key: 'age', label: 'Age', required: true, numeric: true, error: 'Enter the child’s age as a number.' }) +
       fieldHTML({ id: id + 'gr', key: 'last_grade_finished', type: 'select', options: GRADES, label: 'Last Grade Finished', required: true, error: 'Choose a grade.' }) +
       '</div>' +
@@ -226,7 +226,7 @@
       '<div class="kids">' + kidHTML() + '</div>' +
       '<button class="kid-add" type="button">+ Add another child</button>' +
       '<p class="kid-max" hidden>To sign up more than ' + MAX_KIDS + ' children, please call 810-395-2195.</p>' +
-      '<fieldset><legend>Emergency contact</legend><p class="form-hint">Someone other than you, in case we can’t reach you.</p><div class="field-row">' +
+      '<fieldset><legend>Emergency contact</legend><p class="form-hint">Someone other than you, in case we can’t reach you.</p><div class="field-row row-contact">' +
       fieldHTML({ id: 'kf-en', name: 'emergency_contact_name', label: 'Name', required: true, error: 'Enter a name.' }) +
       fieldHTML({ id: 'kf-ep', name: 'emergency_contact_phone', type: 'tel', label: 'Phone', required: true, error: 'Enter a phone number with area code.' }) +
       '</div></fieldset>' +
