@@ -48,7 +48,7 @@
 .kids-form .btn-submit{color:#fff;border-color:#fff}
 .kids-form .btn-submit:disabled{opacity:.6;cursor:default}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:480px){
+@media (max-width:600px){
   .kids-form .kid{padding:16px 14px 6px}
   .kids-form .field-row .req{display:block;margin-left:0}
 }

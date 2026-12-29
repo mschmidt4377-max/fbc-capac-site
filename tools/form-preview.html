@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex">
 <title>VBS sign-up form preview (sends nothing)</title>
 <!-- Not part of the website: only site/ is deployed. Shows the VBS page with its real code, but catches the
-     form before it is sent and lists what would go to Formspree. Add ?fail to see the "not sent" message. -->
+     form before it is sent and lists what would go to Formspree. Add ?fail to see the "not sent" message,
+     or ?phone to see it 360 pixels wide. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site/assets/css/styles.css">
@@ -38,6 +39,11 @@
     return Promise.resolve({ ok: !/[?&]fail/.test(location.search) });
   };
 })();
+</script>
+<script>
+if (/[?&]phone/.test(location.search)) {
+  document.body.innerHTML = '<iframe title="Phone size" src="form-preview.html" style="display:block;width:360px;height:3000px;border:0"></iframe>';
+}
 </script>
 <script src="../site/assets/js/events.js"></script>
 </body>
