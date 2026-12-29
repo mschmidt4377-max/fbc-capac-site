@@ -156,6 +156,7 @@
   function initForm(root) {
     var f = root.querySelector('form.ev-form');
     if (!f) return;
+    if (f.classList.contains('kids-form')) { initKidsForm(f); return; }
     f.addEventListener('submit', function (ev) {
       var ok = true;
       f.querySelectorAll('[required]').forEach(function (i) { if (!i.value.trim()) { ok = false; i.classList.add('bad'); } else i.classList.remove('bad'); });
@@ -168,6 +169,166 @@
         })
         .catch(function () { f.innerHTML = '<p class="form-thanks">Sorry, something went wrong. Please try again or call 810-395-2195.</p>'; });
     });
+  }
+  /* ---------- Children's sign-up form ("registration": "kids"), for example VBS ----------
+     A parent signs up one or more children. Each child sends child_1_first_name, child_1_age, ... */
+  var MAX_KIDS = 10;
+  var GRADES = ['Not in school yet', 'Preschool', 'Kindergarten', '1st grade', '2nd grade', '3rd grade', '4th grade', '5th grade', '6th grade', '7th grade or higher'];
+  var kidUid = 0;
+
+  /* One labelled field. o: id, name or key (key = child field, named by numberKids), label, hint, error, type, required ... */
+  function fieldHTML(o) {
+    var hintId = o.hint ? o.id + '-hint' : '';
+    var attrs = ' id="' + o.id + '"' + (o.key ? ' data-key="' + o.key + '"' : ' name="' + o.name + '"') +
+      (o.required ? ' required' : '') + ' autocomplete="' + (o.autocomplete || 'off') + '"' +
+      ' data-error="' + esc(o.error || '') + '"' + (hintId ? ' data-hint="' + hintId + '" aria-describedby="' + hintId + '"' : '');
+    var control;
+    if (o.type === 'select') {
+      control = '<select' + attrs + '><option value="">Choose one</option>' +
+        o.options.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select>';
+    } else if (o.type === 'textarea') {
+      control = '<textarea' + attrs + '></textarea>';
+    } else {
+      control = '<input type="' + (o.type || 'text') + '"' + attrs + (o.numeric ? ' inputmode="numeric" maxlength="2"' : '') + '>';
+    }
+    return '<div class="field"><label class="form-label sub" for="' + o.id + '">' + o.label +
+      ' <span class="req">' + (o.required ? '(required)' : '(optional)') + '</span></label>' +
+      (hintId ? '<p class="form-hint" id="' + hintId + '">' + o.hint + '</p>' : '') + control +
+      '<p class="form-error" id="' + o.id + '-err" hidden></p></div>';
+  }
+  function kidHTML() {
+    var id = 'kid' + (++kidUid) + '-';
+    return '<fieldset class="kid"><legend class="kid-title" tabindex="-1"></legend>' +
+      '<div class="field-row">' +
+      fieldHTML({ id: id + 'fn', key: 'first_name', label: 'First Name', required: true, error: 'Enter the child’s first name.' }) +
+      fieldHTML({ id: id + 'ln', key: 'last_name', label: 'Last Name', required: true, error: 'Enter the child’s last name.' }) +
+      '</div><div class="field-row">' +
+      fieldHTML({ id: id + 'age', key: 'age', label: 'Age', required: true, numeric: true, error: 'Enter the child’s age as a number.' }) +
+      fieldHTML({ id: id + 'gr', key: 'last_grade_finished', type: 'select', options: GRADES, label: 'Last Grade Finished', required: true, error: 'Choose a grade.' }) +
+      '</div>' +
+      fieldHTML({ id: id + 'al', key: 'allergies_or_needs', type: 'textarea', label: 'Allergies, Medical or Other Needs', required: true, hint: 'Tell us what our helpers need to know. Write “None” if there is nothing.', error: 'Tell us about any needs, or write “None”.' }) +
+      '<button class="kid-remove" type="button">Remove this child</button></fieldset>';
+  }
+  function kidsFormHTML(e) {
+    return '<form class="form ev-form kids-form" action="https://formspree.io/f/mljnoowq" method="POST" novalidate data-title="' + esc(e.title) + '">' +
+      '<input type="hidden" name="_subject" value="Registration: ' + esc(e.title) + '">' +
+      '<input type="hidden" name="event" value="' + esc(e.title) + '">' +
+      '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
+      '<h2 class="form-heading">Sign up your children</h2>' +
+      '<p class="form-intro">For a parent or guardian to fill in. One form covers all the children in your family.</p>' +
+      '<fieldset><legend>Parent or guardian</legend><div class="field-row">' +
+      fieldHTML({ id: 'kf-fn', name: 'parent_first_name', label: 'First Name', required: true, autocomplete: 'given-name', error: 'Enter your first name.' }) +
+      fieldHTML({ id: 'kf-ln', name: 'parent_last_name', label: 'Last Name', required: true, autocomplete: 'family-name', error: 'Enter your last name.' }) +
+      '</div>' +
+      fieldHTML({ id: 'kf-ph', name: 'parent_phone', type: 'tel', label: 'Phone', required: true, autocomplete: 'tel', hint: 'The best number to reach you during the event.', error: 'Enter a phone number with area code.' }) +
+      fieldHTML({ id: 'kf-em', name: 'email', type: 'email', label: 'Email', required: true, autocomplete: 'email', error: 'Enter an email address, like name@example.com.' }) +
+      '</fieldset>' +
+      '<div class="kids">' + kidHTML() + '</div>' +
+      '<button class="kid-add" type="button">+ Add another child</button>' +
+      '<p class="kid-max" hidden>To sign up more than ' + MAX_KIDS + ' children, please call 810-395-2195.</p>' +
+      '<fieldset><legend>Emergency contact</legend><p class="form-hint">Someone other than you, in case we can’t reach you.</p><div class="field-row">' +
+      fieldHTML({ id: 'kf-en', name: 'emergency_contact_name', label: 'Name', required: true, error: 'Enter a name.' }) +
+      fieldHTML({ id: 'kf-ep', name: 'emergency_contact_phone', type: 'tel', label: 'Phone', required: true, error: 'Enter a phone number with area code.' }) +
+      '</div></fieldset>' +
+      '<fieldset><legend>Pick-up and notes</legend>' +
+      fieldHTML({ id: 'kf-pu', name: 'others_who_may_pick_up', type: 'textarea', label: 'Who Else May Pick Up Your Children?', hint: 'Full names of any adults besides you.' }) +
+      fieldHTML({ id: 'kf-nt', name: 'notes', type: 'textarea', label: 'Anything Else We Should Know?' }) +
+      '</fieldset>' +
+      '<p class="form-privacy">We only use this information to run the event and keep your children safe. See our <a href="' + BASE + 'privacy/">Privacy Policy</a>.</p>' +
+      '<p class="form-status" role="alert"></p>' +
+      '<button class="btn-submit" type="submit">' + esc(e.registrationButton || 'Register') + '</button>' +
+      '<p class="sr-only" role="status"></p></form>';
+  }
+  function fieldOk(i) {
+    var v = i.value.trim();
+    if (!v) return !i.required;
+    if (i.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (i.type === 'tel') return v.replace(/\D/g, '').length >= 10;
+    if (i.getAttribute('data-key') === 'age') return /^\d{1,2}$/.test(v) && +v >= 1 && +v <= 18;
+    return true;
+  }
+  function checkField(i) {
+    var ok = fieldOk(i), err = document.getElementById(i.id + '-err'), hint = i.getAttribute('data-hint');
+    i.classList.toggle('bad', !ok);
+    err.hidden = ok;
+    err.textContent = ok ? '' : i.getAttribute('data-error');
+    if (ok) i.removeAttribute('aria-invalid'); else i.setAttribute('aria-invalid', 'true');
+    var described = [hint, ok ? '' : err.id].filter(Boolean).join(' ');
+    if (described) i.setAttribute('aria-describedby', described); else i.removeAttribute('aria-describedby');
+    return ok;
+  }
+  function initKidsForm(f) {
+    var kids = f.querySelector('.kids'), add = f.querySelector('.kid-add'), status = f.querySelector('.form-status');
+    var say = f.querySelector('[role=status]'), button = f.querySelector('.btn-submit'), label = button.textContent, sending = false;
+    function numberKids() {
+      var list = kids.querySelectorAll('.kid');
+      list.forEach(function (k, n) {
+        k.querySelector('.kid-title').textContent = 'Child ' + (n + 1);
+        var rm = k.querySelector('.kid-remove');
+        rm.hidden = list.length === 1;
+        rm.setAttribute('aria-label', 'Remove child ' + (n + 1));
+        k.querySelectorAll('[data-key]').forEach(function (i) { i.name = 'child_' + (n + 1) + '_' + i.getAttribute('data-key'); });
+      });
+      add.hidden = list.length >= MAX_KIDS;
+      f.querySelector('.kid-max').hidden = list.length < MAX_KIDS;
+      return list.length;
+    }
+    function fail(text) {
+      sending = false;
+      button.disabled = false;
+      button.textContent = label;
+      status.textContent = text;
+    }
+    add.addEventListener('click', function () {
+      kids.insertAdjacentHTML('beforeend', kidHTML());
+      say.textContent = 'Child ' + numberKids() + ' added.';
+      kids.lastElementChild.querySelector('input').focus();
+    });
+    kids.addEventListener('click', function (ev) {
+      var rm = ev.target.closest('.kid-remove');
+      if (!rm) return;
+      var gone = rm.closest('.kid'), next = gone.nextElementSibling || gone.previousElementSibling;
+      gone.remove();
+      var left = numberKids();
+      say.textContent = 'Child removed. ' + left + (left === 1 ? ' child' : ' children') + ' on this form.';
+      next.querySelector('.kid-title').focus();
+    });
+    // once a field is marked wrong, clear the mark as soon as it is fixed
+    f.addEventListener('input', function (ev) {
+      if (!ev.target.classList.contains('bad') || !checkField(ev.target)) return;
+      if (!f.querySelector('.bad')) status.textContent = '';
+    });
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (sending) return;
+      var bad = Array.prototype.filter.call(f.querySelectorAll('[data-error]'), function (i) { return !checkField(i); });
+      if (bad.length) {
+        status.textContent = bad.length === 1 ? 'One answer needs fixing. It is marked above.' : bad.length + ' answers need fixing. They are marked above.';
+        bad[0].focus();
+        return;
+      }
+      var names = Array.prototype.map.call(kids.querySelectorAll('[data-key=first_name]'), function (i) { return i.value.trim(); });
+      f.elements._subject.value = 'Registration: ' + f.getAttribute('data-title') + ' - ' + f.elements.parent_last_name.value.trim() +
+        ' (' + names.length + (names.length === 1 ? ' child)' : ' children)');
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Sending';
+      status.textContent = '';
+      var sorry = 'Sorry, your sign-up was not sent. Your answers are still here. Please try again or call 810-395-2195.';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) { fail(sorry); return; }
+          var who = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+          var p = document.createElement('p');
+          p.className = 'form-thanks';
+          p.tabIndex = -1;
+          p.textContent = 'Thank you! We received your ' + f.getAttribute('data-title') + ' sign-up for ' + who + '. If anything changes, please call 810-395-2195.';
+          f.replaceChildren(p);
+          p.focus();
+        })
+        .catch(function () { fail(sorry); });
+    });
+    numberKids();
   }
   function pager(e, cls, label, dir) {
     var arrow = '<span class="ev-pg-icon"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 2 3 20l13 18' : 'M4 2l13 18L4 38') + '"/></svg></span>';
@@ -197,7 +358,7 @@
       '<article class="eventitem"><div class="eventitem-column-meta"><h1 class="eventitem-title">' + esc(e.title) + '</h1>' +
       '<p class="eventitem-meta">' + lines.map(esc).join('<br>') + '</p>' + locHTML(e) + '</div>' +
       '<div class="eventitem-column-content"><div class="ev-body">' + fixBody(e.body) + '</div>' +
-      galleryHTML(e.gallery) + (e.registration ? '<div class="ev-reg">' + formHTML(e) + '</div>' : '') +
+      galleryHTML(e.gallery) + (e.registration ? '<div class="ev-reg">' + (e.registration === 'kids' ? kidsFormHTML(e) : formHTML(e)) + '</div>' : '') +
       '</div></article>' +
       '<nav class="item-pagination" aria-label="More events">' +
       pager(all[idx - 1], 'ev-pg-prev', 'Previous', 'prev') + pager(all[idx + 1], 'ev-pg-next', 'Next', 'next') + '</nav>';

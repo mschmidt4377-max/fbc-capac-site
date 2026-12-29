@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VBS sign-up form preview (sends nothing)</title>
+<!-- Not part of the website: only site/ is deployed. Shows the VBS page with its real code, but catches the
+     form before it is sent and lists what would go to Formspree. Add ?fail to see the "not sent" message. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/assets/css/styles.css">
+<link rel="stylesheet" href="../site/assets/css/forms.css">
+<link rel="stylesheet" href="../site/assets/css/pages/events.css">
+<style>
+  .site-banner{display:none}
+  #sent{background:#fff;color:#000;padding:24px 4vw;overflow-wrap:anywhere}
+  #sent dt{font-weight:600}
+  #sent dd{margin:0 0 10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<p style="background:#fff;margin:0;padding:12px 4vw"><strong>Preview.</strong> Nothing you type here is sent or saved.</p>
+<main data-event="vbs"><div class="ev-detail" id="event-detail"></div></main>
+<section id="sent" hidden><h2>What the church would get</h2><dl></dl></section>
+<script>
+(function () {
+  var realFetch = window.fetch;
+  window.fetch = function (url, options) {
+    if (!options || options.method !== 'POST') return realFetch.apply(window, arguments);
+    var box = document.getElementById('sent'), list = box.querySelector('dl');
+    list.textContent = '';
+    options.body.forEach(function (value, name) {
+      list.appendChild(document.createElement('dt')).textContent = name;
+      list.appendChild(document.createElement('dd')).textContent = value || '(blank)';
+    });
+    box.hidden = false;
+    return Promise.resolve({ ok: !/[?&]fail/.test(location.search) });
+  };
+})();
+</script>
+<script src="../site/assets/js/events.js"></script>
+</body>
+</html>

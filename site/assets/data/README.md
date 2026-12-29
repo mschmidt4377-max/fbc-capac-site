@@ -32,7 +32,7 @@ Copy a whole `{ ... }` block of an existing event, paste it right after another 
 | `excerpt` | Short text shown on the Events list page. Optional. If left empty (`""`) the full `body` is shown instead. |
 | `body` | Full text of the event page. |
 | `gallery` | Optional. A list of pictures shown as a slideshow with thumbnails. |
-| `registration` | Optional. `true` adds a sign-up form to the event page. |
+| `registration` | Optional. `true` adds a short sign-up form to the event page. `"kids"` adds the children's sign-up form (used for VBS). |
 | `registrationButton` | Optional. Words on the form button, for example `"Register"`. |
 | `location`, `address` | Optional. Shown under the date on the event page (with a map link). |
 | `page` | Leave this out for new events (see "Event page addresses" below). |
@@ -70,6 +70,14 @@ Events with `"registration": true` show a form. It sends the entries to Formspre
 (`https://formspree.io/f/mljnoowq`). To use a different form, change the ID in `site/assets/js/events.js`
 and `site/contact/index.html`. The email subject will read
 "Registration: <event title>".
+
+Events with `"registration": "kids"` show the children's form instead. One parent can sign up to
+10 children on one form, and each family arrives as one email. The questions are in
+`site/assets/js/events.js`, in `kidHTML` (each child) and `kidsFormHTML` (parent, emergency contact,
+pick-up, notes). If you change what it asks for, update "Event sign-ups" in `site/privacy/index.html` too.
+
+To try the form without sending anything, open `tools/form-preview.html` through a web server started
+in the top folder of the project.
 
 ## Checklist if an event does not appear
 

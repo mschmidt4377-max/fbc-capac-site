@@ -18,3 +18,37 @@
 .form fieldset.checks{margin-bottom:0}
 .form fieldset.checks legend{margin-bottom:11px}
 .form fieldset.checks .checkbox:last-child{margin-bottom:0}
+
+/* Children's sign-up form (VBS) */
+.form select{display:block;width:100%;height:48px;appearance:none;border:2px solid hsl(223,60%,62%);border-radius:24px;color:#fff;font:inherit;font-size:16px;padding:0 44px 0 20px;outline:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center/14px 8px}
+.form select option{color:#000;background:#fff}
+.form select:focus{border-color:#fff}
+.kids-form input:focus,.kids-form textarea:focus,.kids-form select:focus{box-shadow:0 0 0 2px #fff}
+.kids-form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kids-form .form-heading{font-size:28px;margin:0 0 10px}
+.kids-form .form-intro{margin:0 0 32px}
+.kids-form fieldset{margin:0 0 18px}
+.kids-form legend{font-family:var(--font-head);font-size:20px;margin:0 0 9px}
+.kids-form legend:focus{outline:0}
+.kids-form .field-row{align-items:start}
+.kids-form .form-label.sub{font-size:16px}
+.kids-form .form-hint{font-size:14.4px;color:rgba(255,255,255,.85);margin:0 0 8px}
+.kids-form .form-error{font-size:14.4px;font-weight:600;color:#ffd0d0;margin:6px 0 0}
+.kids-form .bad{border-color:#ff9c9c}
+.kids-form .kid{border:1px solid hsl(223,60%,62%);border-radius:24px;padding:18px 20px 8px;margin-bottom:16px}
+.kids-form .kid legend{float:left;width:100%;margin-bottom:12px}
+.kids-form .kid legend+*{clear:both}
+.kids-form .kid-remove{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin:-8px 0 4px;min-height:44px;cursor:pointer}
+.kids-form .kid-add{display:block;width:100%;min-height:56px;background:transparent;border:1px dashed #fff;border-radius:28px;color:#fff;font:inherit;cursor:pointer;margin:0 0 34px}
+.kids-form .kid-add:hover{background:#fff;color:#000}
+.kids-form [hidden]{display:none}
+.kids-form .form-privacy{font-size:14.4px;margin:0 0 14px}
+.kids-form .form-status{font-weight:600;color:#ffd0d0;margin:0 0 12px}
+.kids-form .form-status:empty{display:none}
+.kids-form .btn-submit{color:#fff;border-color:#fff}
+.kids-form .btn-submit:disabled{opacity:.6;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:480px){
+  .kids-form .kid{padding:16px 14px 6px}
+  .kids-form .field-row .req{display:block;margin-left:0}
+}
